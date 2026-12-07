@@ -7,6 +7,7 @@ CREATE TABLE IF NOT EXISTS qc_files (
   qc_file_no             TEXT,
   lot_code               TEXT,
   contract_no            TEXT,
+  invoice_no             TEXT,   -- số invoice của đơn bên checklist (đồng bộ một chiều), in trên PDF tiếng Anh
   po_no                  TEXT,
   production_order       TEXT,
   standard_appendix      TEXT,
@@ -40,6 +41,7 @@ CREATE TABLE IF NOT EXISTS qc_files (
   updated_at             TIMESTAMPTZ DEFAULT now(),
   CONSTRAINT uq_qc_files_order_id UNIQUE (order_id)
 );
+ALTER TABLE qc_files ADD COLUMN IF NOT EXISTS invoice_no TEXT;
 
 -- Thống kê (1-1 với qc_files)
 CREATE TABLE IF NOT EXISTS summaries (

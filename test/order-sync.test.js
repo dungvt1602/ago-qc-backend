@@ -29,19 +29,19 @@ const SAME = {
 const EMPTY_ROW = Object.fromEntries(ORDER_OWNED_FIELDS.map((f) => [f.col, null]));
 
 describe('ORDER_OWNED_FIELDS', () => {
-  it('đúng 9 ô, không trùng, khớp cột qc_files', () => {
-    assert.equal(ORDER_OWNED_FIELDS.length, 9);
-    assert.equal(new Set(ORDER_OWNED_KEYS).size, 9);
+  it('đúng 10 ô, không trùng, khớp cột qc_files', () => {
+    assert.equal(ORDER_OWNED_FIELDS.length, 10);
+    assert.equal(new Set(ORDER_OWNED_KEYS).size, 10);
     assert.deepEqual(ORDER_OWNED_FIELDS.map((f) => f.col).sort(), [
-      'container_loading_date', 'container_no', 'customer', 'po_quantity', 'product_name',
+      'container_loading_date', 'container_no', 'customer', 'invoice_no', 'po_quantity', 'product_name',
       'seal_no', 'specification', 'supplier', 'unit',
     ]);
   });
-  it('đúng 4 ô QC có thể đã gõ tay mang cờ fillOnlyOnFirstSync, 5 ô còn lại thì không', () => {
+  it('đúng 4 ô QC có thể đã gõ tay mang cờ fillOnlyOnFirstSync, 6 ô còn lại thì không', () => {
     const first = ORDER_OWNED_FIELDS.filter((f) => f.fillOnlyOnFirstSync).map((f) => f.col).sort();
     assert.deepEqual(first, ['container_loading_date', 'container_no', 'seal_no', 'supplier']);
     const always = ORDER_OWNED_FIELDS.filter((f) => !f.fillOnlyOnFirstSync).map((f) => f.col).sort();
-    assert.deepEqual(always, ['customer', 'po_quantity', 'product_name', 'specification', 'unit']);
+    assert.deepEqual(always, ['customer', 'invoice_no', 'po_quantity', 'product_name', 'specification', 'unit']);
   });
   it('KHÔNG chứa ô QC tự quản (po_no, supplier_code, contract_no, est_finish_date, qc_staff...)', () => {
     for (const k of ['poNo', 'supplierCode', 'contractNo', 'estFinishDate', 'qcStaff', 'startDate', 'productionOrder', 'standardAppendix', 'status']) {
@@ -328,7 +328,10 @@ describe('buildFileUpdates — HTTP updateQCFile lọc khoá theo order_id', () 
   });
   it('hồ sơ TẠO TAY (không order_id): giữ nguyên hành vi cũ, ghi cả 9 ô', () => {
     const u = buildFileUpdates(FORM, false);
-    for (const f of ORDER_OWNED_FIELDS) assert.ok(f.col in u, f.col);
+    for (const f of ORDER_OWNED_FIELDS) {
+      // invoice_no chỉ đến từ đơn, form không có ô này.
+      if (f.col !== 'invoice_no') assert.ok(f.col in u, f.col);
+    }
     assert.equal(u.customer, 'Khách A');
     assert.equal(u.container_loading_date, '2026-10-05');
     assert.equal(u.est_finish_date, null); // '' -> null như cũ

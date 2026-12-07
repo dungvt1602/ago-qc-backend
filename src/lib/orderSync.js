@@ -4,11 +4,11 @@
 //   2) hàm quyết định ô nào cần ghi (selectFieldsToWrite).
 import grpc from '@grpc/grpc-js';
 
-// 9 ô của mục "Thông tin lô hàng" mà ĐƠN là nguồn sự thật.
+// 10 ô mà ĐƠN là nguồn sự thật: 9 ô của mục "Thông tin lô hàng" + số invoice (chỉ hiện trên PDF tiếng Anh).
 //   key = tên trường frontend (camelCase, cùng khoá với FIELD_MAP của qcFiles.service)
 //   col = cột trong bảng qc_files
 //   fillOnlyOnFirstSync = QC CÓ THỂ đã gõ tay ô này trước khi có tính năng (trước đây không có nguồn từ đơn):
-//     ở lần đồng bộ ĐẦU (only_fill_empty) chỉ điền khi ô còn trống. 5 ô còn lại vốn do ĐƠN gieo lúc tạo hồ sơ
+//     ở lần đồng bộ ĐẦU (only_fill_empty) chỉ điền khi ô còn trống. 6 ô còn lại vốn do ĐƠN gieo lúc tạo hồ sơ
 //     (CreateQC) nên luôn đồng bộ về giá trị hiện tại của đơn, kể cả lần đầu — hồ sơ tạo trước khi đơn được
 //     sửa không bị kẹt giá trị cũ vĩnh viễn.
 // Danh sách này dùng cho CẢ HAI việc, để không bao giờ lệch nhau:
@@ -17,6 +17,7 @@ import grpc from '@grpc/grpc-js';
 // KHÔNG nằm trong đây: po_no, supplier_code, production_order, standard_appendix, est_finish_date,
 // contract_no, qc_staff, start_date — các ô đó QC tự nhập hoặc đã có luồng riêng.
 export const ORDER_OWNED_FIELDS = Object.freeze([
+  Object.freeze({ key: 'invoiceNo', col: 'invoice_no' }),
   Object.freeze({ key: 'customer', col: 'customer' }),
   Object.freeze({ key: 'productName', col: 'product_name' }),
   Object.freeze({ key: 'specification', col: 'specification' }),

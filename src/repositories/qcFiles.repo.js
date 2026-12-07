@@ -3,7 +3,7 @@ import { query, queryOne } from '../lib/db.js';
 
 // Dùng to_char để trả ngày/giờ ở dạng chuỗi giống định dạng cũ -> frontend không cần đổi cách hiển thị.
 const SELECT_FILE = `
-  SELECT id, qc_file_no, lot_code, qc_type, contract_no, po_no, production_order,
+  SELECT id, qc_file_no, lot_code, qc_type, contract_no, invoice_no, po_no, production_order,
     standard_appendix, product_name, specification, supplier, supplier_code,
     po_quantity, unit,
     to_char(start_date, 'YYYY-MM-DD') AS start_date,
