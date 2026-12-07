@@ -60,6 +60,8 @@ function coverPage(d) {
       section: 'A. LOT INFORMATION',
       rows: [
         ['QC Report No.', dots(f.QC_FILE_NO), 'Lot No.', dots(f.LOT_CODE)],
+        // Hồ sơ gắn đơn: số invoice của đơn. Hồ sơ tạo tay: ô Contract no. do QC gõ.
+        ['Invoice No.', { text: dots(f.ORDER_ID ? f.INVOICE_NO : f.CONTRACT_NO), span: 3 }],
         ['Product Name', dots(f.PRODUCT_NAME), 'Specification / Size / Grade', dots(f.SPECIFICATION)],
         ['Quantity as per PO', dots(f.PO_QUANTITY), 'Unit of Measure', dots(f.UNIT)],
       ],

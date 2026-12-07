@@ -110,7 +110,7 @@ async function createQC(orderId, r) {
 // coi là đã đồng bộ. Đừng bỏ cờ, và đừng đặt nó theo điều kiện nào khác.
 async function syncOrderInfo(orderId, r) {
   const res = await syncOrderInfoToFile(orderId, {
-    customer: r.customer, productName: r.productName, specification: r.specification,
+    invoiceNo: r.invoiceNo, customer: r.customer, productName: r.productName, specification: r.specification,
     poQuantity: r.quantity, unit: r.unit, supplier: r.supplier,
     containerNo: r.containerNo, sealNo: r.sealNo, containerLoadingDate: r.containerLoadingDate,
   }, {
